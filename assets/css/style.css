@@ -530,7 +530,8 @@ img { max-width: 100%; display: block; }
 }
 .cred-card:hover { transform: translateY(-4px); border-color: var(--border-2); }
 .cred-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.cred-ic { font-size: 1.9rem; }
+.cred-ic { font-size: 1.9rem; height: 1.55em; display: flex; align-items: center; }
+.cred-ic svg { display: block; }
 .cred-tag {
   font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
   color: var(--accent); padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-2);
