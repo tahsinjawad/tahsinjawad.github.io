@@ -521,7 +521,7 @@ img { max-width: 100%; display: block; }
 
 /* Education & Certifications */
 .awards-2 { grid-template-columns: repeat(2, 1fr); }
-.cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .cred-card {
   padding: 28px; border-radius: var(--radius-lg, 22px);
   background: var(--surface); border: 1px solid var(--border);
@@ -544,4 +544,5 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border-2); transition: color 0.2s ease, border-color 0.2s ease;
 }
 .cred-link:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 940px) { .cred-grid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .cred-grid, .awards-2 { grid-template-columns: 1fr; } }
