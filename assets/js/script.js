@@ -79,14 +79,14 @@ if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
-/* Resume: one click opens the PDF in a new tab AND saves a copy.
+/* Resume: one click opens the resume page in a new tab AND saves the PDF.
    The link itself opens the tab (works even without JS); this adds the download. */
 (function () {
   var FILE = 'Tahsin_Jawad_Senior_Mobile_Engineer_Resume.pdf';
   document.querySelectorAll('.js-resume').forEach(function (link) {
     link.addEventListener('click', function () {
       var a = document.createElement('a');
-      a.href = link.getAttribute('href');
+      a.href = FILE;
       a.download = FILE;
       a.style.display = 'none';
       document.body.appendChild(a);

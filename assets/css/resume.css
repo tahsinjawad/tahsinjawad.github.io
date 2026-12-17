@@ -1,0 +1,36 @@
+/* Resume viewer */
+.resume-bar {
+  position: sticky; top: 0; z-index: 200;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.resume-bar-inner {
+  max-width: 900px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.resume-back { color: var(--text-dim); font-size: 0.92rem; padding: 8px 0; white-space: nowrap; }
+.resume-back:hover { color: var(--accent); }
+.resume-name { font-weight: 600; white-space: nowrap; }
+.resume-name span { color: var(--text-faint); font-weight: 400; }
+.resume-pages { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
+.resume-sheet {
+  position: relative; overflow: hidden; margin-bottom: 20px;
+  background: #fff; border-radius: 4px; box-shadow: 0 10px 34px rgba(0,0,0,0.28);
+}
+.resume-sheet canvas { display: block; width: 100%; height: 100%; }
+.resume-link { position: absolute; z-index: 2; }
+.resume-link:focus-visible { outline: 2px solid var(--accent); }
+.resume-status { text-align: center; color: var(--text-dim); padding: 60px 20px; }
+
+/* Invisible text over the page, so it can be selected, searched and read aloud */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; text-size-adjust: none; transform-origin: 0 0; z-index: 1; }
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+.textLayer ::selection { background: rgba(59,130,246,0.3); color: transparent; }
+
+@media (max-width: 520px) {
+  .resume-bar-inner { padding: 10px 14px; }
+  .resume-back span { display: none; }
+  .resume-back { padding: 8px 12px 8px 0; font-size: 1.1rem; }
+  .resume-pages { padding: 14px 10px 32px; }
+}
+@media print { .resume-bar { display: none; } .resume-pages { padding: 0; } .resume-sheet { box-shadow: none; break-after: page; } }
